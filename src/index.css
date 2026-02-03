@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Import Inter font */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* Base styles */
+@layer base {
+  html {
+    @apply antialiased;
+  }
+  
+  body {
+    @apply bg-surface-900 text-gray-100 font-sans;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Prevent overscroll bounce on mobile */
+  html, body {
+    overscroll-behavior: none;
+  }
+
+  /* Safe area padding for notched devices */
+  :root {
+    --safe-area-inset-bottom: env(safe-area-inset-bottom, 0px);
+  }
+}
+
+@layer components {
+  /* Card component */
+  .card {
+    @apply bg-surface-800 rounded-2xl p-4 border border-surface-600/50;
+  }
+
+  /* Button variants */
+  .btn {
+    @apply px-4 py-3 rounded-xl font-medium transition-all duration-200 
+           active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none;
+  }
+
+  .btn-primary {
+    @apply btn bg-accent hover:bg-accent-dark text-white;
+  }
+
+  .btn-secondary {
+    @apply btn bg-surface-700 hover:bg-surface-600 text-gray-200;
+  }
+
+  .btn-ghost {
+    @apply btn bg-transparent hover:bg-surface-700 text-gray-300;
+  }
+
+  .btn-danger {
+    @apply btn bg-danger/20 hover:bg-danger/30 text-danger;
+  }
+
+  /* Input styles */
+  .input {
+    @apply w-full px-4 py-3 bg-surface-700 border border-surface-600 rounded-xl
+           text-gray-100 placeholder-gray-500 outline-none
+           focus:border-accent focus:ring-1 focus:ring-accent/50
+           transition-colors;
+  }
+
+  /* Badge */
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+}
+
+@layer utilities {
+  /* Hide scrollbar but keep functionality */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Safe bottom padding for navigation */
+  .pb-safe {
+    padding-bottom: calc(5rem + var(--safe-area-inset-bottom));
+  }
+
+  /* Slide up animation for notifications */
+  .animate-slide-up {
+    animation: slide-up 0.3s ease-out;
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+

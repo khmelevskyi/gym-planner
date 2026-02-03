@@ -1,0 +1,6 @@
+# Gym Planner PWA
+# This is a personal-use app, not indexed by search engines
+
+User-agent: *
+Allow: /
+
